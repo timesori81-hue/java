@@ -1,3 +1,4 @@
+package com.Kh.object.proactice;
 public class NonStaticSmaple {
   // 1. 1~45 임의의 정수 출력
   public void printLottoNumber() {
