@@ -2,12 +2,18 @@ package com.Kh.object.proactice;
 public class NonStaticSmaple {
   // 1. 1~45 임의의 정수 출력
   public void printLottoNumber() {
-    int num = (int) Math.floor(Math.random() * 45 + 1);
-    System.out.println("로또 번호 : " + num);
+    System.out.print("랜덤 값 :");
+    for (int i = 0; i<6; i++){
+      int num =(int) Math.floor(Math.random()*45+1);
+      System.out.print(num+" ");
+    }
+    
+    System.out.println();
   }
 
   // 2. 전달받은 문자를 전달받은 숫자만큼 출력
   public void outputChar(int num, char c) {
+    System.out.print(c+ "문자"+ num + "개 출력 :");
     for (int i = 0; i < num; i++) {
       System.out.print(c + " ");
     }
