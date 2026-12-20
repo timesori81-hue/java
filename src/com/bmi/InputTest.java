@@ -1,8 +1,8 @@
-package com.bmi1;
+package com.bmi;
 
 import java.util.Scanner;
 
-public class inputTest {
+public class InputTest {
   public static void main(String[] args) {
     // 입력받기
     // java표준입출력을 통해 큰솔창으로부터 사용자의 입력값을 전달 받아옴

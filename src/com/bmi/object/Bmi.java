@@ -1,4 +1,4 @@
-package com.bmi.object.object;
+package com.bmi.object;
 
 import com.bmi.util.ScannerUtil;
 
