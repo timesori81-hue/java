@@ -1,4 +1,4 @@
-package com.scheol.학생;
+package com.school;
 
 public class App {
   public static void main(String[] args) {
