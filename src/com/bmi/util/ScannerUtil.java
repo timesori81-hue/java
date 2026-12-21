@@ -1,7 +1,10 @@
 package com.bmi.util;
 
 import java.util.Scanner;
-
+/* 
+  스캐너를 이용해서 사용자로부터 입력된 값을 받아오는 유틸리티 객체
+  유틸리티 : 여러곳에서 공통으로 쓰는 기능을 static메서드로 모아둔 도구 모음
+*/
 public class ScannerUtil {
   //getDouble메서드에서 사용하기 위해서
   //정적 멤버가 호출하기 위해서는 정적 멤ㅁ버 여야 함
