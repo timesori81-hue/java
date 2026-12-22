@@ -36,4 +36,9 @@ public class ScannerUtil {
   }
 
 
-}
+
+    // 문자열 입력받기
+    public static String getString(String msg) {
+        System.out.print(msg + " : ");
+        return s.next();
+    }}

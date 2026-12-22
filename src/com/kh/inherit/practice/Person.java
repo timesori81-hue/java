@@ -45,4 +45,9 @@ public class Person {
   this.weight = weight;
  }
  
-}
+
+    // println(객체) 하면 information() 내용이 출력됨
+    @Override
+    public String toString() {
+        return information();
+    }}
