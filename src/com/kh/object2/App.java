@@ -22,7 +22,7 @@ public class App {
     System.out.println("========================");
     // 첫 번째 객체가 가진 값을 setter를 이용하여 수정
     book1.setTitle("C언어");
-    book1.setprice(300000);
+    book1.setPrice(300000); // 25번째 줄
     book1.setDiscountRate(0.1);
     book1.setAuthor("홍길동");
     System.out.println("수정된 결과 확인");
@@ -33,10 +33,10 @@ public class App {
     // 각 객체의 할인율을 적용한 책 가격을 계산해서 출력
     // 할인된 가격 = 가격 – (가격 * 할인율)
     System.out.println("도서명 = %s".formatted(book1.getTitle()));
-    System.out.println("할인된 가격 = %d원".formatted(book1.getDiscountPrice()));
+    System.out.println("할인된 가격 = %d원".formatted(book1.getDiscountprice()));
     
     System.out.println("도서명 = %s".formatted(book2.getTitle()));
-    System.out.println("할인된 가격 = %d원".formatted(book2.getDiscountPrice()));
+   System.out.println("할인된 가격 = %d원".formatted(book2.getDiscountprice()));
     
     
     // 두권의 책을 배열에 담고 배열에 담긴 도서의 정보를 출력해봅시다

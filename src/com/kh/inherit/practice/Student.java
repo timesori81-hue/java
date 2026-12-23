@@ -1,7 +1,5 @@
 package com.kh.inherit.practice;
 
-import com.bmi.util.ScannerUtil;
-
 public class Student extends Person {
   
   public Student(){};

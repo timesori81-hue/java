@@ -1,53 +1,54 @@
 package com.kh.inherit.practice;
 
-public class Person {
- protected String name;
- private  int age;
- private  double height;
- private  double weight;
+import com.kh.interface1.Printable;
+import com.kh.interface1.Saveable;
 
-  public Person() {
-  }
+public class Person implements Printable, Saveable {
+    protected String name;
+    private int age;
+    private double height;
+    private double weight;
 
-  public Person( int age, double height, double weight) {
-    
-    this.age = age;
-    this.height = height;
-    this.weight = weight;
-  }
+    public Person() {
+    }
 
-  public String information() {
-    return ("%s\t %d\t %.1f\t%.1f".formatted(name,age, height, weight));
-  }
+    public Person(int age, double height, double weight) {
+        this.age = age;
+        this.height = height;
+        this.weight = weight;
+    }
 
- public String getName() {
-  return name;
- }
- public void setName(String name) {
-  this.name = name;
- }
- public int getAge() {
-  return age;
- }
- public void setAge(int age) {
-  this.age = age;
- }
- public double getHeight() {
-  return height;
- }
- public void setHeight(double height) {
-  this.height = height;
- }
- public double getWeight() {
-  return weight;
- }
- public void setWeight(double weight) {
-  this.weight = weight;
- }
- 
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    // println(객체) 하면 information() 내용이 출력됨
+    public String getName() {
+        return name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setHeight(double height) {
+        this.height = height;
+    }
+
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
+
+    public String information() {
+        return "%s\t%d\t%.2f\t%.2f".formatted(name, age, height, weight);
+    }
+
     @Override
-    public String toString() {
-        return information();
-    }}
+    public void printInfo() {
+        System.out.println(information());
+    }
+
+    @Override
+    public void  save() {
+      System.out.println(getName() + "님의 정보를 저장 하였습니다");
+    }
+}
