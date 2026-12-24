@@ -1,5 +1,8 @@
 package com.kh.inherit.practice;
 
+import lombok.ToString;
+
+@ToString(callSuper = true)
 public class Student extends Person {
   
   public Student(){};
