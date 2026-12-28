@@ -2,10 +2,12 @@ package com.kh.practice2.model.vo;
 
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 @Data
+@EqualsAndHashCode(callSuper = false)
 public class Cat extends Animal{
 
   public Cat(String name, String kinds, String location, String color) {
