@@ -62,7 +62,7 @@ public class StudentDao {
             pstmt.setString(3, dto.getStudentName());
             pstmt.setString(4, dto.getStudentSsn());
             pstmt.setString(5, dto.getStudentAddress());
-            pstmt.setString(6, dto.getEntranceDate()); // 예: "2026-03-02"
+            pstmt.setString(6, dto.getEntranceDate()); // 
             pstmt.setString(7, dto.getAbsenceYN());
             pstmt.setString(8, dto.getCoachProfessorNo());
 
