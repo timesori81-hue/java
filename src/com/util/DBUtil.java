@@ -1,27 +1,24 @@
 package com.util;
-import java.sql.Statement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 /**
  * DB 연결을 담당하는 유틸 클래스
  * - 이 파일에서만 URL / USER / PASSWORD 를 관리합니다.
  * - 실습 환경에 맞게 아래 세 값만 수정하면 됩니다.
- */ 
+ */
 public class DBUtil {
+
     // 상수
     private static final String URL =
-            "jdbc:mysql://127.0.0.1:3306/SIS"
-            + "?serverTimezone=Asia/Seoul"
-            + "&characterEncoding=UTF-8"
-            + "&connectTimeout=3000"
-            + "&socketTimeout=10000";
+            "jdbc:mysql://localhost:3306/SIS?serverTimezone=Asia/Seoul&characterEncoding=UTF-8";
     private static final String USER = "USER100";
     private static final String PASSWORD = "1234"; // 본인 MySQL 비밀번호로 수정
 
-    // 클래스가 처음 로딩될 때 딱 한 번만 드라이버를 등록한다
+    // 1. 클래스가 처음 로딩될 때 JDBC 드라이버를 등록한다
     static {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -42,40 +39,37 @@ public class DBUtil {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
+
+
     public static void main(String[] args) {
+        // 3. 실행할 SQL 문
+        String sql = "SELECT * FROM TB_STUDENT";
 
-        try {
-            // 1 라이브러리 추가 확인 
-            Class.forName("com.mysql.cj.jdbc.Driver");
-         System.out.println("라이브러리 로딩 완료!");
-         
-            //2. 커넥션 생성 - 접속정보
-           Connection con =  DriverManager.getConnection(URL, USER, PASSWORD);
-           System.out.println(con + "연결 되었습니다");
-
-           //3.쿼리 질의
-            String sql = "SELECT * FROM TB_STUDENT";
+        // try-with-resources: 블록 종료 시 Connection, Statement, ResultSet을 자동으로 닫는다
+        try (
+            // 2. 데이터베이스에 연결한다
+            Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
+            // SQL을 실행할 Statement를 생성한다
             Statement stmt = con.createStatement();
-            ResultSet rs  =  stmt.executeQuery(sql);
-            
-            //4. 결과 집합으로 부터 데이터를 읽어오기 
-            while (rs.next()){
-              String student_no = rs.getString("student_no");
-              String department_no = rs.getNString(2);
+            // 3. SQL을 실행하고 결과 집합을 가져온다
+            ResultSet rs = stmt.executeQuery(sql)
+        ) {
+            System.out.println("데이터베이스에 연결되었습니다.");
 
-              System.out.println("학번 : " + student_no);
-              System.out.println("학과 번호 : " + department_no);
-           }
+            // 4. 결과 집합에서 데이터를 한 행씩 읽는다
+            while (rs.next()) {
+                String studentNo = rs.getString("student_no");
+                String departmentNo = rs.getString(2);
 
-        } catch (ClassNotFoundException e) {
-            System.err.println("라이브러리를 확인해주세요!");
-            e.printStackTrace();
+                // 읽어온 학생 정보를 화면에 출력한다
+                System.out.println("학번 : " + studentNo);
+                System.out.println("학과번호 : " + departmentNo);
+            }
         } catch (SQLException e) {
-            System.out.println("점속정보를 확인해주세요");
+            System.out.println("접속정보를 확인해주세요.");
             e.printStackTrace();
         }
     }
-
 
 
 
