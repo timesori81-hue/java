@@ -13,10 +13,10 @@ import java.sql.Statement;
 public class DBUtil {
 
     // 상수
-    private static final String URL =
+     static final String URL =
             "jdbc:mysql://localhost:3306/SIS?serverTimezone=Asia/Seoul&characterEncoding=UTF-8";
-    private static final String USER = "USER100";
-    private static final String PASSWORD = "1234"; // 본인 MySQL 비밀번호로 수정
+     static final String USER = "USER100";
+     static final String PASSWORD = "1234"; // 본인 MySQL 비밀번호로 수정
 
     // 1. 클래스가 처음 로딩될 때 JDBC 드라이버를 등록한다
     static {
