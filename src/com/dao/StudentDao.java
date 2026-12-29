@@ -1,6 +1,7 @@
 package com.dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -8,68 +9,75 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.dto.StudentDto;
-import com.util.DBUtil;
+import com.util.ConnectionUtil;
 
-/*
- * DAO (Data Access Object)
- * 데이터베이스에 접근해서 데이터의 입력, 수정, 삭제, 조회를 처리
- * - 입력, 수정, 삭제의 경우 반환값은 몇건이 처리 되었는지 int 타입으로 반환됨
- * - 조회의 경우 조회된 데이터가 결과집합 ResultSet 으로 반환됨
+/**
+ * DAO : 등록, 수정, 삭제, 조회
  */
 public class StudentDao {
 
-  /**
-   * 학생 테이블에서 학생의 목록을 조회 하여 반환
-   * @return List<StudentDto> 학생목록
-   */
-  public List<StudentDto> getList() {
+    // 학생 목록 조회
+    public List<StudentDto> getList() {
+        List<StudentDto> list = new ArrayList<>();
 
-    //학생목록을 만들고 학생을 추가 
-    List<StudentDto> list = new ArrayList<>();
-    // 데이터 베이스에 연결 하기위해 connection을 얻어온다!
-    try {
-      Connection con = DBUtil.getConnection();
-      //Statement : 쿼리의 결과를 반환 받아 옵니다
-      //쿼리질의 결과를 반환 받아야 옵니다 
-      //1.조회(select) ResultSet executeQuery(String sql) 
-      //실행할 쿼리문장을 매게변수로 전달하면 결과를집합을 반환
-      // 2.입력,수정,삭제 : int executeUpdate(String sql) 
-      //실행할 쿼리문장을 매게변수로 전달하면 쿼리의 실행결과 몇건이 처리 되었는지 반환
-      Statement stmt = con.createStatement();
-      // select문의 결과집합을 반환
-     ResultSet rs = stmt.executeQuery("SELECT * FROM TB_STUDENT");
-     
-     while (rs.next()){
-        String sno = rs.getString(1);
-        String dno = rs.getString(2);
-        String sname = rs.getString(3);
-        String ssn = rs.getString(4);
-        String addr = rs.getString(5);
-        String absYN = rs.getString(6);
-        String coachNo = rs.getString(7);
-        System.out.println("%s \t %s \t %s \t %s \t %s \t %s \t %s".formatted(sno, dno, sname, ssn, addr, absYN, coachNo));
+        try {
+            Connection con = ConnectionUtil.getConnection();
+            Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM TB_STUDENT");
 
-       StudentDto dto = new StudentDto(sno, dno, sname, ssn, addr, addr, absYN, coachNo);
-       list.add(dto);
-     }
-      
-    } catch (SQLException e) {
-      //예외가 발생 했을 경우 프로그램이 종료되지 않도록 try-catch문으로 묶어줌
-      System.out.println("학생 목록 조회줄 오류가 발생 하였습니다");
-      e.printStackTrace();
-     
+            while (rs.next()) {
+                String sno = rs.getString("STUDENT_NO");
+                String dno = rs.getString("DEPARTMENT_NO");
+                String sname = rs.getString("STUDENT_NAME");
+                String ssn = rs.getString("STUDENT_SSN");
+                String addr = rs.getString("STUDENT_ADDRESS");
+                String entranceDate = rs.getString("ENTRANCE_DATE");
+                String absYN = rs.getString("ABSENCE_YN");
+                String coachNo = rs.getString("COACH_PROFESSOR_NO");
+
+                System.out.println("%s \t %s \t %s \t %s \t %s \t %s \t %s \t %s"
+                        .formatted(sno, dno, sname, ssn, addr, entranceDate, absYN, coachNo));
+
+                StudentDto dto = new StudentDto(sno, dno, sname, ssn, addr, entranceDate, absYN, coachNo);
+                list.add(dto);
+            }
+        } catch (SQLException e) {
+            System.out.println("학생 목록 조회중 오류가 발생 하였습니다");
+            e.printStackTrace();
+        }
+        return list;
     }
 
-    return null;
-  }
+    // 학생 등록
+    public int insertStudent(StudentDto dto) {
+        int res = 0;
+        String sql = "INSERT INTO TB_STUDENT VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-  public static void main(String[] args) {
-    //학생 목록을 조회후 리스트로 반환
-   StudentDao dao =  new StudentDao();
-   List<StudentDto> list = dao.getList();
-   System.out.println("학생목록 : ");
-   System.out.println(list);
+        try {
+            Connection con = ConnectionUtil.getConnection();
+            PreparedStatement pstmt = con.prepareStatement(sql);
 
-  }
+            pstmt.setString(1, dto.getStudentNo());
+            pstmt.setString(2, dto.getDepartmentNo());
+            pstmt.setString(3, dto.getStudentName());
+            pstmt.setString(4, dto.getStudentSsn());
+            pstmt.setString(5, dto.getStudentAddress());
+            pstmt.setString(6, dto.getEntranceDate()); // 예: "2026-03-02"
+            pstmt.setString(7, dto.getAbsenceYN());
+            pstmt.setString(8, dto.getCoachProfessorNo());
 
+            res = pstmt.executeUpdate(); // 1이면 성공
+        } catch (SQLException e) {
+            System.out.println("학생 등록중 오류가 발생 하였습니다");
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public static void main(String[] args) {
+        StudentDao dao = new StudentDao();
+        List<StudentDto> list = dao.getList();
+        System.out.println("학생목록 : ");
+        System.out.println(list);
+    }
 }

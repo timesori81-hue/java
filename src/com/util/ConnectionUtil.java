@@ -4,9 +4,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class connectionUtil {
+public class ConnectionUtil {
   //생성자의 접근제한자를  막아서 생성을 못하도록 
- private connectionUtil(){}
+ private ConnectionUtil(){}
 
   
   //정적메서드- 클래스명.메서드명
