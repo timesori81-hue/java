@@ -1,3 +1,5 @@
+
+
 package com.bmi.util;
 
 import java.util.Scanner;

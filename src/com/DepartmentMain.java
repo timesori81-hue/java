@@ -6,13 +6,13 @@ import com.bmi.util.ScannerUtil;
 import com.dao.DepartmentDao;
 import com.dto.DepartmentDto;
 
-public class DepartmenMin {
+public class DepartmentMain {
   public static void main(String[] args) {
     DepartmentDao dao = new DepartmentDao();
     //무한반복
     while (true) {
       //메인 출력후 사용자의 이름 대기 
-      printMen();
+      printMenu();
       //사용자가 메뉴 입력
       //대문자로 시작하면객체타입을 의미
      double menu = ScannerUtil.getDouble("메뉴 : ");
@@ -45,7 +45,7 @@ public class DepartmenMin {
 
   }
 
-  private static void printMen() {
+  private static void printMenu() {
     System.out.println("""
       학사관리 시스템에 오신걸 환영합니다
       1.학과 목록 조회
